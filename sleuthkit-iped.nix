@@ -45,8 +45,8 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "sepinf-inc";
     repo = "sleuthkit";
-    rev = "4.15.0_iped_patch";
-    hash = "sha256-02dbsKhsPxP5OyXGrl8xO0YZ13cpg7kBC4g5dDfmd6Q=";
+    rev = "b77b7b4911ccff58741a81283d74313efb85c32b";
+    hash = "sha256-9PPD540+4xpL+9T0q3nAh7ZnWjXo98fpprdFYMKywgw=";
   };
 
   nativeBuildInputs = [ autoreconfHook pkg-config ant jdk ];
