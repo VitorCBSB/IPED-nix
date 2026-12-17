@@ -22,7 +22,7 @@
 #   pythonPath directories for PYTHONPATH (kept for compatibility; the wrapper
 #              does not have to use it)
 { pkgs, jdk ? pkgs.jdk11, libyalPkgs ? { }
-, withJep ? false, withWhisper ? false, withWhisperGpu ? false }:
+, withJep ? false, withWhisper ? false, withWhisperGpu ? false, withFaceRecognition ? false }:
 let
   inherit (pkgs) lib;
 
@@ -67,7 +67,10 @@ let
   # packages such as beautifulsoup4. If jep fails to build on 3.12, go back to
   # python311 and remove the extra modules from pythonModules below.
   python = pkgs.python312;
-  jepPkg = python.pkgs.callPackage ./jep.nix { inherit jdk; };
+  jepPkg = python.pkgs.callPackage ./jep.nix { 
+    inherit jdk;
+    numpy = python.pkgs.numpy; 
+  };
   # Python packages that IPED's Python modules import. Add more here as the
   # IPED log reports "No module named '...'".
   #
@@ -97,7 +100,9 @@ let
     ++ lib.optionals withWhisper (
       (if builtins.hasAttr "faster-whisper" ps then [ (fasterWhisper ps) ]
        else lib.warn "iped: Python package 'faster-whisper' not found in nixpkgs; local Whisper transcription will not work" [ ])
-      ++ pyOpt ps "gputil");
+      ++ pyOpt ps "gputil")
+      ++ lib.optionals withFaceRecognition (
+          pyOpt ps "face-recognition" ++ pyOpt ps "dlib" ++ pyOpt ps "opencv4" ++ [ ps.numpy ]);
   jepEnv = python.withPackages pythonModules;
   jepSite = "${jepEnv}/${python.sitePackages}";
   jepLibs = pkgs.runCommand "jep-libs" { } ''

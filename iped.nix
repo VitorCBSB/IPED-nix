@@ -18,6 +18,9 @@ stdenv.mkDerivation rec {
     mkdir -p $out/share/iped $out/libexec $out/bin
     cp -r iped-${version}/. $out/share/iped
 
+    # Relax FaceRecognitionTask numpy dependency check
+    substituteInPlace $out/share/iped/scripts/tasks/FaceRecognitionTask.py --replace-fail "np_version_unsupported_min = '2'" "np_version_unsupported_min = '3' # patched for numpy 2"
+
     # The zip also has a top-level plugins/ directory with optional GPL-licensed jars
     # (DBX decoder, Telegram decoder, Stanford CoreNLP). IPED loads them from the
     # plugins/ folder inside its own root.

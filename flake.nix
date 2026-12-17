@@ -1,7 +1,9 @@
 {
   description = "IPED (digital forensic tool) packaged for Nix";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  };
 
   outputs = { self, nixpkgs }:
     let
@@ -11,6 +13,8 @@
       # Needs the unfree CUDA libraries and compiles CTranslate2 with CUDA locally,
       # which makes the build very slow. Off by default.
       withWhisperGpu = false;
+
+      withFaceRecognition = true;
 
       pkgs = import nixpkgs {
         inherit system;
@@ -23,6 +27,7 @@
           cudaCapabilities = [ "8.6" ];
         };
       };
+
       lib = pkgs.lib;
 
       # Plain JDK 11: builds Sleuthkit's Java bindings and runs IPED's
@@ -38,7 +43,12 @@
       # Whisper audio transcription, CPU only; see the README). It pulls in large
       # machine-learning dependencies and makes builds much slower; set it to
       # false if you do not need Whisper.
-      tools = import ./tools.nix { inherit pkgs jdk; inherit libyalPkgs; withJep = true; withWhisper = true; inherit withWhisperGpu; };
+      tools = import ./tools.nix { 
+        inherit pkgs jdk libyalPkgs; 
+        withJep = true; 
+        withWhisper = false; 
+        inherit withWhisperGpu withFaceRecognition; 
+      };
 
       # The libyal libraries and tools, built from pinned git tags (libyal/ directory).
       libyalPkgs = pkgs.callPackage ./libyal { };
