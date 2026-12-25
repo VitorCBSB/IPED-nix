@@ -120,7 +120,7 @@ let
 in
 {
   bin =
-    [ tesseract pkgs.imagemagick pkgs.mplayer pkgs.graphviz pkgs.libreoffice perlEnv ]
+    [ tesseract pkgs.imagemagick pkgs.mplayer pkgs.graphviz pkgs.libreoffice perlEnv pkgs.ffmpeg ]
     ++ [ rifiuti ]
     ++ yal
     ++ lib.optional withJep jepEnv;

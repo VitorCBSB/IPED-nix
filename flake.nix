@@ -9,9 +9,10 @@
     let
       system = "x86_64-linux";
 
-      # GPU transcription for local Whisper (NVIDIA only; tested on an RTX 3050, see the README).
-      # Needs the unfree CUDA libraries and compiles CTranslate2 with CUDA locally,
-      # which makes the build very slow. Off by default.
+      withWhisper = true;
+
+      # GPU transcription for local Whisper.
+      # Needs the unfree CUDA libraries and compiles CTranslate2 with CUDA locally.
       withWhisperGpu = false;
 
       withFaceRecognition = true;
@@ -46,8 +47,7 @@
       tools = import ./tools.nix { 
         inherit pkgs jdk libyalPkgs; 
         withJep = true; 
-        withWhisper = false; 
-        inherit withWhisperGpu withFaceRecognition; 
+        inherit withWhisper withWhisperGpu withFaceRecognition; 
       };
 
       # The libyal libraries and tools, built from pinned git tags (libyal/ directory).
